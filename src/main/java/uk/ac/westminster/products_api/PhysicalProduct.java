@@ -27,6 +27,9 @@ public class PhysicalProduct extends Product implements Discountable {
 
     @Override
     public void applyDiscount(double rate) {
+        if (rate < 0 || rate > 0.20) {
+            throw new IllegalArgumentException("Discount must be between 0 and 20%");
+        }
         // A physical product still has to be shipped, so the discount is capped at 20%
         double capped = Math.min(rate, 0.20);
         this.discountedPrice = getPrice() * (1 - capped);

@@ -1,0 +1,3 @@
+`DigitalProductTest.java` covers valid and negative prices and the 0%, 10%, 20%, negative, and above-20% discount boundaries, while `ProductServiceTest.java` and `InMemoryProductRepositoryTest.java` cover service delegation and real repository behavior.
+The repository is mocked in `ProductServiceTest.java`, so a failing test identifies a service or business-rule defect instead of an in-memory storage issue.
+The JaCoCo report generated from `./mvnw test` shows 76.5% line coverage for `ProductService.java` and 94.4% for `InMemoryProductRepository.java`; the remaining uncovered lines include untested search or business branches and are not covered by the current unit suites.
